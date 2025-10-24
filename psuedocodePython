@@ -1,0 +1,72 @@
+
+balloons = input("Would you like a clown or mime at the party?")
+
+while balloons.isdigit():
+    print('Hey, give me an answer!')
+    balloons = input("Would you like a clown or mime at the party?")
+print(balloons.upper())
+
+#############################################################
+
+def sum(a, b):
+    return (a + b)
+
+a = int(input('Enter 1st number: '))
+b = int(input('Enter 2nd number: '))
+
+print(f'Sum of {a} and {b} is {sum(a, b)}')
+
+#############################################################
+
+
+userContinue = 'y'
+total = 0
+
+while userContinue != 'N':
+    num = input("Enter a number: ")
+    
+    while not num.isdigit():
+        print("You didnt enter a number, please try again.")
+        num = input("Enter a number: ")
+    
+    num = int(num)
+    
+    total = total + num
+    
+    userContinue = input("Will you add another number? (Y/N)").upper()
+    
+    while userContinue != 'Y' and userContinue != 'N':
+        print("Try again please. (Y/N)")
+        userContinue = input("Will you add another number? (Y/N)").upper()
+print("Your total is: ", total )
+
+#############################################################
+
+
+import random
+userContinue = 'y'
+
+while userContinue != 'N':
+    userInput = input("Select a random number: ")
+    userInput = int(userInput)
+    print("A random number between 0 and ", userInput, " is ",random.randint(1, userInput))
+    userContinue = input("Will you play again? (Y/N)").upper()
+
+#############################################################
+
+
+import random 
+leftTotal = 0
+rightTotal = 0
+
+for i in range(10):
+    number = random.randint(1, 100)
+    
+    if(number % 2 == 1):
+        leftTotal = leftTotal + 1
+        print("Left")
+    else:
+        rightTotal = rightTotal + 1
+        print("Right")
+print("Left count: ", leftTotal)
+print("Right count: ", rightTotal)
